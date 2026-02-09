@@ -1,7 +1,9 @@
 package com.DAMAccesoADatos.Practica_Spring.Repository;
 
 
+import com.DAMAccesoADatos.Practica_Spring.Entity.Categoria;
 import com.DAMAccesoADatos.Practica_Spring.Entity.Sublimacion;
+import com.DAMAccesoADatos.Practica_Spring.dto.SublimacionResponse;
 import org.springframework.data.jpa.repository.JpaRepository;
 
 import java.util.List;
@@ -15,10 +17,10 @@ public interface SublimacionRepository extends JpaRepository<Sublimacion, Long> 
 
     List<Sublimacion> findByCombinacion(String combinacion);
 
-    List<Sublimacion> findByCategoria(String categoria);
+    List<Sublimacion> findByCategoria(Categoria categoria);
 
     // ya incluido void deleteSublimacion(int id);
 
-    void deleteAllSublimaciones();
+    //Ya incluido  void deleteAllSublimaciones();
 
 }

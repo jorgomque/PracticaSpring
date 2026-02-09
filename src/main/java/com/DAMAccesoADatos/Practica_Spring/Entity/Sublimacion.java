@@ -3,25 +3,40 @@ package com.DAMAccesoADatos.Practica_Spring.Entity;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.Max;
 import jakarta.validation.constraints.Min;
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Pattern;
+import lombok.Setter;
+import org.hibernate.validator.constraints.UniqueElements;
 
 @Entity
 public class Sublimacion {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
+
     private Long id;
 
+    @Setter
     @Column
+    @NotNull
     private String nombre;
+
+    @Column
+    @NotNull
+    //@Pattern()
+    private String combinacion;
 
     @Column
     @Min(value = 2)
     @Max(value = 6)
-    private int nivelMaxio;
+    @NotNull
+    private int nivelMaximo;
 
     @Column
+    @NotNull
     private String efecto;
 
     @Enumerated(EnumType.STRING)
+    @NotNull
     private Categoria categoria;
 
     public Sublimacion() {
@@ -35,16 +50,20 @@ public class Sublimacion {
         return nombre;
     }
 
-    public void setNombre(String nombre) {
-        this.nombre = nombre;
+    public String getCombinacion() {
+        return combinacion;
     }
 
-    public int getNivelMaxio() {
-        return nivelMaxio;
+    public void setCombinacion(String combinacion) {
+        this.combinacion = combinacion;
     }
 
-    public void setNivelMaxio(int nivelMaxio) {
-        this.nivelMaxio = nivelMaxio;
+    public int getNivelMaximo() {
+        return nivelMaximo;
+    }
+
+    public void setNivelMaximo(int nivelMaximo) {
+        this.nivelMaximo = nivelMaximo;
     }
 
     public String getEfecto() {
