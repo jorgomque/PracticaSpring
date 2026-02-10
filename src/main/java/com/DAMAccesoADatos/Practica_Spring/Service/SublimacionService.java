@@ -7,6 +7,9 @@ import com.DAMAccesoADatos.Practica_Spring.dto.SublimacionCreateRequest;
 import com.DAMAccesoADatos.Practica_Spring.dto.SublimacionResponse;
 import org.springframework.stereotype.Service;
 
+import org.springframework.web.server.ResponseStatusException;
+import org.springframework.http.HttpStatus;
+
 import java.util.List;
 import java.util.NoSuchElementException;
 
@@ -23,7 +26,7 @@ public class SublimacionService {
         Sublimacion sublimacion = new Sublimacion();
 
         sublimacion.setNombre(request.getNombre());
-        sublimacion.setCombinacion(request.getCombinacion());
+        sublimacion.setCombinacion(request.getCombinacion().toLowerCase());
         sublimacion.setNivelMaximo(request.getNivelMaximo());
         sublimacion.setEfecto(request.getEfecto());
         sublimacion.setCategoria(request.getCategoria());
@@ -52,12 +55,12 @@ public class SublimacionService {
     }
     public SublimacionResponse findById(Long id){
         Sublimacion sublimacion = repository.findById(id).orElseThrow(() ->
-                new NoSuchElementException("Sublimacion no encontrada QQ" + id));
+                new ResponseStatusException(HttpStatus.NOT_FOUND , "Sublimacion no encontrada QQ" + id));
         return mapToResponse(sublimacion);
     }
 
     public List<SublimacionResponse> findByCombinacion(String combinacion){
-        return  repository.findByCombinacion(combinacion)
+        return  repository.findByCombinacion(combinacion.toLowerCase())
                 .stream()
                 .map(this:: mapToResponse)
                 .toList();
@@ -68,6 +71,20 @@ public class SublimacionService {
                 .stream()
                 .map(this:: mapToResponse)
                 .toList();
+    }
+
+    public void deleteById(Long id){
+        if (!repository.existsById(id)) {
+            throw  new ResponseStatusException(HttpStatus.NOT_FOUND ,"Sublimacion no encontrada QQ" + id);
+        }
+        repository.deleteById(id);
+    }
+
+    public void deleteAll(){
+        if (repository.count() == 0) {
+            throw  new RuntimeException("No hay sublimaciones QQ");
+        }
+        repository.deleteAll();
     }
 
 
